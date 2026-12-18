@@ -1,6 +1,6 @@
 [project]
 name = "campus-route-optimizer"
-version = "0.2.0"
+version = "0.3.0"
 description = "Accessibility-aware shortest paths on a configurable indoor campus graph."
 requires-python = ">=3.10"
 [tool.setuptools.packages.find]

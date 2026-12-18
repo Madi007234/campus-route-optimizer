@@ -30,11 +30,26 @@
       "to": "Library",
       "meters": 20,
       "accessible": false
+    },
+    {
+      "from": "A101",
+      "to": "Lab",
+      "meters": 45,
+      "accessible": true
+    },
+    {
+      "from": "Lab",
+      "to": "Library",
+      "meters": 45,
+      "accessible": true
     }
   ],
   "start": "A101",
   "end": "Library",
   "accessible": true,
   "walking_mps": 1.2,
-  "closed": []
+  "closed": [],
+  "avoid_nodes": [
+    "Hall"
+  ]
 }

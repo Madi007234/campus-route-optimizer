@@ -1,108 +1,59 @@
 # Campus Route Optimizer
 
-Accessibility-aware shortest paths on a configurable indoor campus graph.
+Find the shortest indoor route on a graph you supply. You can require accessible edges, close corridors, and exclude nodes such as a locked room or a crowded hall.
 
-**Python 3.10+ · No runtime dependencies · Offline-first · JSON / CSV / Markdown / HTML**
+Python 3.10 or newer. No `pip install` step or external services are needed.
 
-## Why use it?
+## Run it
 
-Load a custom graph, exclude closed corridors and inaccessible edges, route by distance, include estimated travel time, and return a step-by-step itinerary.
+Clone the repository or select **Code > Download ZIP** on GitHub and extract it. Open the directory containing `app.py`. If using Git, run:
 
-## Quick start
-
-```bash
+```text
 git clone https://github.com/Madi007234/campus-route-optimizer.git
 cd campus-route-optimizer
-python app.py examples/sample.json
-python app.py examples/sample.json --format html --output report.html
 ```
 
-Open `report.html` in any browser. The report includes summary metrics and a searchable table; it requires no server or JavaScript libraries.
+**Windows, PowerShell**
 
-## Example input
-
-```json
-{
-  "nodes": [
-    "A101",
-    "Hall",
-    "Library",
-    "Stairs",
-    "Lab"
-  ],
-  "edges": [
-    {
-      "from": "A101",
-      "to": "Hall",
-      "meters": 30,
-      "accessible": true
-    },
-    {
-      "from": "Hall",
-      "to": "Library",
-      "meters": 50,
-      "accessible": true
-    },
-    {
-      "from": "A101",
-      "to": "Stairs",
-      "meters": 10,
-      "accessible": false
-    },
-    {
-      "from": "Stairs",
-      "to": "Library",
-      "meters": 20,
-      "accessible": false
-    }
-  ],
-  "start": "A101",
-  "end": "Library",
-  "accessible": true,
-  "walking_mps": 1.2,
-  "closed": []
-}
+```powershell
+py -3 --version
+py -3 app.py examples/sample.json
+py -3 app.py examples/sample.json --format html --output report.html
+py -3 -m unittest discover -s tests -v
 ```
 
-## CLI reference
+If `py` is unavailable but `python --version` shows Python 3.10 or newer, use `python` in place of `py -3`.
 
-| Option | Purpose |
-| --- | --- |
-| `FILE` | JSON input with the structure shown above |
-| `--format json\|csv\|markdown\|html` | Select format (default JSON) |
-| `--output PATH` | Write locally instead of printing |
-| `--strict` | Exit 2 when actionable findings exist; invalid input exits 1 |
-
-## Architecture
-
-```mermaid
-flowchart LR
-    A[JSON input] --> B[Domain validation]
-    B --> C[Analysis engine]
-    C --> D[Structured result]
-    D --> E[JSON / CSV / Markdown / HTML]
-```
-
-`app.py` handles arguments, `campus_route_optimizer/engine.py` owns domain rules, `reporting.py` renders results, and `tests/` exercises correctness and failure cases.
-
-## Example report
-
-[Open the generated demonstration report](examples/demo.html) (download and open locally). All example data is synthetic.
-
-## Development
+**Linux and macOS, Terminal**
 
 ```bash
-python -m unittest discover -s tests -v
+python3 --version
+python3 app.py examples/sample.json
+python3 app.py examples/sample.json --format html --output report.html
+python3 -m unittest discover -s tests -v
 ```
 
-## Assumptions and limitations
+Open `report.html` directly in a browser. For the other exports, use `--format csv` or `--format markdown`. Without `--output`, the program prints the report. With `--strict`, it exits 2 for actionable findings. Invalid input exits 1.
 
-Graph and distances are synthetic and not surveyed SDU campus data. Accessibility must be confirmed locally. Uses undirected edges and estimated constant walking speed.
+## Try the sample
 
-## Contributing
+The sample excludes `Hall` through `avoid_nodes`. With accessible routing on, the result goes through `Lab`, covers 90 m and takes an estimated 75 s. If you also close the corridor from `Lab` to `Library`, the report shows that no route remains. It counts excluded edges by reason, in order: closures, inaccessible edges, then avoided nodes. The start and destination must stay in the graph.
 
-Open an issue describing a reproducible example, expected result, and actual result. Add a test for domain changes; never include credentials or private data.
+See [sample input](examples/sample.json) and [example HTML output](examples/demo.html). To use your own data, copy the sample JSON and edit the copy.
 
-## Project status
+## Limits
 
-Version 0.2.0 is an educational, AI-assisted portfolio prototype. It is not a certified or production-grade product. Test on representative inputs before use.
+The bundled map is synthetic and does not represent surveyed SDU campus data. Confirm actual corridors, accessibility and opening hours before using a route.
+
+## Запуск на русском
+
+Ищет кратчайший маршрут по заданной схеме здания. Можно учитывать доступность, закрытые коридоры и обходить отдельные помещения.
+
+1. Установи Python 3.10 или новее. Скачай репозиторий через **Code > Download ZIP**, распакуй его и открой терминал в папке с `app.py`.
+2. В Windows выполни `py -3 app.py examples/sample.json`. В Linux и macOS выполни `python3 app.py examples/sample.json`.
+3. Для отчёта в браузере допиши `--format html --output report.html` и открой файл `report.html`. Интернет и отдельный сервер не нужны.
+4. Для тестов в Windows выполни `py -3 -m unittest discover -s tests -v`. В Linux и macOS выполни `python3 -m unittest discover -s tests -v`.
+
+В примере `avoid_nodes` исключает `Hall`. Доступный маршрут через `Lab` составляет 90 м и занимает около 75 секунд. Если перекрыть и коридор между `Lab` и `Library`, отчёт покажет, что пути нет, и перечислит, сколько рёбер исключено по каждой причине.
+
+Схема учебная и не заменяет план кампуса. Уточняй доступность и состояние маршрута на месте.
