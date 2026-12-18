@@ -1,0 +1,40 @@
+{
+  "nodes": [
+    "A101",
+    "Hall",
+    "Library",
+    "Stairs",
+    "Lab"
+  ],
+  "edges": [
+    {
+      "from": "A101",
+      "to": "Hall",
+      "meters": 30,
+      "accessible": true
+    },
+    {
+      "from": "Hall",
+      "to": "Library",
+      "meters": 50,
+      "accessible": true
+    },
+    {
+      "from": "A101",
+      "to": "Stairs",
+      "meters": 10,
+      "accessible": false
+    },
+    {
+      "from": "Stairs",
+      "to": "Library",
+      "meters": 20,
+      "accessible": false
+    }
+  ],
+  "start": "A101",
+  "end": "Library",
+  "accessible": true,
+  "walking_mps": 1.2,
+  "closed": []
+}
